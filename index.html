@@ -237,6 +237,22 @@ address{background:rgba(255,255,255,.07)}
 .credits .social a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:translateY(-2px)}
 .credits .right{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid var(--line);border-radius:999px;color:var(--text);font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;transition:border-color .2s,color .2s}
 .credits .right:hover{border-color:var(--gold);color:var(--gold)}
+/* contact form */
+form.contact{gap:22px}
+form.contact .row2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+form.contact label{font:600 .72rem Figtree,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#4a5551;margin-bottom:9px}
+form.contact label i{color:#b3382c}
+form.contact input,form.contact select,form.contact textarea{background:#f6f2e9;border:1px solid #d9d2c1;border-radius:10px;color:#1f2b28;padding:15px 16px;font:400 1rem Figtree,sans-serif;box-shadow:inset 0 1px 2px rgba(31,43,40,.05);transition:border-color .2s,box-shadow .2s,background .2s}
+form.contact input::placeholder,form.contact textarea::placeholder{color:#8b948f}
+form.contact input:hover,form.contact select:hover,form.contact textarea:hover{border-color:#bfb59c}
+form.contact input:focus,form.contact select:focus,form.contact textarea:focus{background:#fff;border-color:var(--gold);box-shadow:0 0 0 4px rgba(224,166,58,.22)}
+form.contact select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231f2b28' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
+form.contact textarea{min-height:170px;line-height:1.6}
+form.contact button{border-radius:999px;padding:16px 34px;font:600 .95rem Figtree,sans-serif;letter-spacing:.06em;display:inline-flex;align-items:center;gap:10px}
+form.contact button span{transition:transform .2s}
+form.contact button:hover span{transform:translateX(4px)}
+form.contact button:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){form.contact .row2{grid-template-columns:1fr;gap:22px}}
 </style>
 </head>
 <body>
@@ -291,10 +307,21 @@ address{background:rgba(255,255,255,.07)}
    <div class="post-content">
     <p>Have a question or want to plan a shoot? Send me a message using the form below and I&rsquo;ll get back to you as soon as I can.</p>
     <form class="contact" id="form">
-     <div><label>Name <i>*</i></label><input name="name" required></div>
-     <div><label>Email <i>*</i></label><input name="email" type="email" required></div>
-     <div><label>Message <i>*</i></label><textarea name="msg" required></textarea></div>
-     <button type="submit">Submit</button>
+     <div class="row2">
+      <div class="field"><label for="f-name">Full name <i>*</i></label><input id="f-name" name="name" placeholder="Your name" autocomplete="name" required></div>
+      <div class="field"><label for="f-email">Email address <i>*</i></label><input id="f-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+     </div>
+     <div class="field"><label for="f-type">Type of shoot</label>
+      <select id="f-type" name="type">
+       <option value="">Select an option</option>
+       <option>Portrait</option>
+       <option>Family</option>
+       <option>Couple / Maternity</option>
+       <option>Event</option>
+       <option>Other</option>
+      </select></div>
+     <div class="field"><label for="f-msg">Your message <i>*</i></label><textarea id="f-msg" name="msg" placeholder="Tell me about your idea, preferred date and location..." required></textarea></div>
+     <button type="submit">Send message <span aria-hidden="true">&rarr;</span></button>
     </form>
    </div>
   </article>
@@ -416,7 +443,7 @@ document.querySelectorAll("#menu a").forEach(a=>a.onclick=()=>$("#menu").classLi
 const WEB3FORMS_KEY = "81272580-4a6a-4e45-98a5-524fc56b7501";
 $("#form").onsubmit=async e=>{
  e.preventDefault();
- const form=e.target,f=new FormData(form),btn=form.querySelector("button");
+ const form=e.target,f=new FormData(form),btn=form.querySelector("button"),btnHTML=btn.innerHTML;
  if(!WEB3FORMS_KEY){ /* no key yet: fall back to opening the visitor's email app */
   let n0=form.querySelector(".form-note");
   if(!n0){n0=document.createElement("p");n0.className="form-note";form.appendChild(n0)}
@@ -438,7 +465,7 @@ $("#form").onsubmit=async e=>{
  }catch(err){
   note.style.color="#b3382c";note.textContent="Sorry, something went wrong. Please email mihbphotography@gmail.com directly.";
  }
- btn.disabled=false;btn.textContent="Submit";
+ btn.disabled=false;btn.innerHTML=btnHTML;
 };
 $("#yr").textContent=new Date().getFullYear();
 </script>
