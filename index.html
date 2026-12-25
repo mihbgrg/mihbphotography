@@ -213,10 +213,10 @@ address{background:rgba(255,255,255,.07)}
 @media(max-width:900px){.nav-logo img{height:30px}}
 .credits .section-inner::after{display:none}
 .credits .section-inner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 16px}
-.credits .left{float:none;justify-self:start;white-space:nowrap}
-.credits .right{float:none;justify-self:end}
-.credits .social{grid-column:1/-1;grid-row:2;justify-self:center;justify-content:center}
-@media(max-width:700px){.credits .section-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}.credits .left,.credits .right{justify-self:auto}.credits .left{white-space:normal}}
+.credits .left{float:none;grid-column:1/-1;grid-row:2;justify-self:stretch;text-align:center;white-space:nowrap}
+.credits .right{float:none;grid-column:2;grid-row:1;justify-self:end}
+.credits .social{grid-column:1/-1;grid-row:1;justify-self:center;justify-content:center}
+@media(max-width:700px){.credits .section-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}.credits .left,.credits .right{justify-self:auto}.credits .left{white-space:normal;order:3;width:100%}.credits .social{order:1}.credits .right{order:2}}
 .footer .widget{box-shadow:none}
 .footer .widget-title{color:var(--gold);font-size:.8rem;letter-spacing:.22em;position:relative;padding-bottom:12px;margin-bottom:18px}
 .footer .widget-title::after{content:"";position:absolute;left:0;bottom:0;width:36px;height:2px;background:var(--gold)}
@@ -227,7 +227,7 @@ address{background:rgba(255,255,255,.07)}
 /* footer bottom bar */
 .credits{border-top:1px solid var(--line);padding:28px 0 32px;font-size:.82rem;letter-spacing:.03em}
 .credits .section-inner{row-gap:24px}
-.credits .left{color:var(--mute)}
+.credits .left{color:var(--mute);padding-top:22px;border-top:1px solid var(--line)}
 .credits .left a{color:var(--mute);transition:color .2s}
 .credits .left a:first-of-type{color:var(--paper);font-weight:600;letter-spacing:.1em}
 .credits .left a:hover{color:var(--gold)}
