@@ -211,10 +211,12 @@ address{background:rgba(255,255,255,.07)}
 @media(max-width:520px){.post-title,.post-title a{font-size:clamp(1.5rem,7.4vw,1.9rem);letter-spacing:.02em;overflow-wrap:anywhere}}
 .nav-logo img{height:44px;width:auto;max-width:150px;object-fit:contain;display:block}
 @media(max-width:900px){.nav-logo img{height:38px}}
-.credits .section-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
 .credits .section-inner::after{display:none}
-.credits .left,.credits .right{float:none}
-.credits .social{justify-content:center}
+.credits .section-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.credits .left{float:none;justify-self:start}
+.credits .right{float:none;justify-self:end}
+.credits .social{justify-self:center;justify-content:center}
+@media(max-width:700px){.credits .section-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}.credits .left,.credits .right{justify-self:auto}}
 </style>
 </head>
 <body>
