@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIHB PHOTOGRAPHY</title>
+<meta name="description" content="MIHB Photography — portraits, events and stories captured with light and emotion.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Raleway:wght@400;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#e9ddbf;color:#dcd7ce;font:400 16px/1.6 Lato,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1abc9c;text-decoration:none;transition:all .2s}
+a:hover{color:#16a085}
+img{max-width:100%;display:block}
+ul{list-style:none}
+.section-inner{width:1040px;max-width:86%;margin:0 auto}
+.group::after{content:"";display:table;clear:both}
+.left{float:left}.right{float:right}
+
+/* header */
+.header-cover{background:#262626;position:relative;overflow:hidden}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.header-cover::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:1}
+.header-cover .header{position:relative;z-index:2;background:transparent}
+.header{background:#262626 linear-gradient(135deg,#3a3a3a,#1c1c1c);background-size:cover;background-position:center;padding:165px 0;text-align:center}
+.blog-title a{color:#fff;font:700 1.9rem/1.2 Raleway,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.blog-title a:hover{color:#1abc9c}
+.blog-description{color:rgb(255 255 255/.5);font:400 1rem/1.25 Raleway,sans-serif;margin-top:14px}
+
+
+/* nav */
+.navigation{background:#27282c;position:relative}
+.blog-menu{display:flex;justify-content:center;flex-wrap:wrap}
+.blog-menu>li{position:relative}
+.blog-menu>li+li::before{content:"/";color:#444;position:absolute;left:0;top:50%;margin-top:-9px;line-height:1}
+.blog-menu a{display:block;color:rgb(255 255 255/.7);font:700 .85rem/1 Raleway,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:22px 20px}
+.blog-menu li:hover>a,.blog-menu li.current>a{background:#262626;color:#fff}
+.navigation .section-inner{position:relative}
+.nav-logo{position:absolute;right:0;top:50%;transform:translateY(-50%);line-height:0}
+.nav-logo video{height:44px;width:auto;max-width:150px;object-fit:contain;mix-blend-mode:lighten;display:block}
+.nav-toggle{display:none;background:none;border:0;padding:18px 0;cursor:pointer}
+.nav-toggle .bar{width:26px;height:3px;background:#fff;margin:4px 0}
+/* hamburger menu on every screen size */
+.nav-toggle{display:block}
+.nav-logo{top:0;transform:none;height:58px;display:flex;align-items:center}
+.nav-logo video{height:40px}
+.blog-menu{display:none;flex-direction:column;justify-content:flex-start}
+.blog-menu.open{display:flex}
+.blog-menu>li+li::before{display:none}
+.blog-menu a{padding:16px 0;border-top:1px solid #2c2c2c}
+.blog-menu li:hover>a,.blog-menu li.current>a{background:transparent;color:#1abc9c}
+
+/* layout */
+.wrapper{padding:50px 0 30px}
+.content{width:100%;float:none}
+.photographer .ph-row{display:block;max-width:390px;margin:0 auto;text-align:center}
+.photographer .post-title{text-align:center}
+.photographer .ph-text{margin-top:18px}
+.photographer .pic{aspect-ratio:3/4;background:linear-gradient(160deg,#6b5a3a,#1c1812);overflow:hidden}
+.photographer .pic img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.photographer .ph-text p{margin-bottom:14px}
+
+.post{background:#4b4c53;padding:7% 7.5%;margin-bottom:30px}
+.post-title{font:700 1.8rem/1.25 Raleway,sans-serif;color:#f5f1e9;margin-bottom:22px}
+.post-title a{color:#f5f1e9}.post-title a:hover{color:#1abc9c}
+.post-meta{font:400 .8rem Raleway,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#aaa59b;margin:-12px 0 22px}
+.post-content p{margin-bottom:1.3em;line-height:1.7}
+.post-content h3{font:700 1.2rem Raleway,sans-serif;color:#f5f1e9;margin:1.6em 0 .6em}
+.featured{margin:0 -9.5% 24px;height:340px;background:linear-gradient(135deg,#555,#222);position:relative;overflow:hidden}
+.featured img{width:100%;height:100%;object-fit:cover}
+.featured span{position:absolute;left:24px;bottom:18px;color:rgb(255 255 255/.55);font:600 .75rem Raleway,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.slider{margin:0 -9.5% 24px}
+.slider .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;height:340px}
+.slider .track::-webkit-scrollbar{display:none}
+.slider .track.drag{cursor:grabbing;scroll-snap-type:none}
+.slider .slide{flex:0 0 100%;scroll-snap-align:center;position:relative;background:linear-gradient(135deg,hsl(var(--h) 12% 38%),hsl(calc(var(--h) + 25) 14% 16%));overflow:hidden}
+.slider .slide img{width:100%;height:100%;object-fit:cover;object-position:center 41%;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.slider .slide span{position:absolute;left:24px;bottom:18px;color:rgb(255 255 255/.6);font:600 .75rem Raleway,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.dots{display:flex;justify-content:center;gap:10px;padding-top:16px}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:#7d7e88;cursor:pointer;transition:.25s}
+.dots button.on{background:#1abc9c;transform:scale(1.3)}
+.more-link{display:inline-block;background:#2c2d31;color:#fff;border-radius:4px;padding:14px 18px;font-size:.9rem;line-height:1}
+.more-link:hover{background:#1abc9c;color:#fff}
+
+/* photo grid inside a post */
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 1.4em}
+.thumbs div{aspect-ratio:3/4;background:linear-gradient(135deg,hsl(var(--h) 12% 38%),hsl(calc(var(--h) + 25) 14% 18%));cursor:zoom-in;overflow:hidden}
+.thumbs img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.thumbs div{position:relative;overflow:hidden}
+@keyframes flip1{0%{transform:rotateY(0deg);animation-timing-function:ease-in}50%{transform:rotateY(90deg)}50.01%{transform:rotateY(-90deg);animation-timing-function:ease-out}100%{transform:rotateY(0deg)}}
+.thumbs div{perspective:900px}
+.thumbs div.spin img{animation:flip1 .8s 1}
+.thumbs img{transition:scale .7s ease}
+.thumbs div:hover img{scale:1.1}
+
+/* form */
+form.contact{display:grid;gap:18px}
+form.contact label{font:700 .85rem Raleway,sans-serif;color:#ece7de;display:block;margin-bottom:6px}
+form.contact label i{color:#e74c3c;font-style:normal}
+input,textarea,select{width:100%;background:#3b3c42;border:1px solid #686972;color:#f0ece4;font:inherit;padding:14px;border-radius:4px;outline:none;transition:.2s}
+input:focus,textarea:focus,select:focus{border-color:#1abc9c;background:#43444b}
+textarea{min-height:160px;resize:vertical}
+form.contact button{justify-self:start;background:#2c2d31;color:#fff;border:0;border-radius:4px;padding:16px 28px;font:inherit;cursor:pointer;transition:.2s}
+form.contact button:hover{background:#1abc9c}
+.form-note{font-size:.95rem;margin-top:4px}
+address{font-style:normal;background:#3b3c42;padding:3% 3.5%;margin-bottom:1.5em}
+
+/* sidebar */
+.widget{background:#4b4c53;padding:8% 9%;margin-bottom:30px}
+.widget-title{color:#e2ddd4;font:700 .9rem Raleway,sans-serif;text-transform:uppercase;margin-bottom:20px}
+.widget .pic{aspect-ratio:3/4;background:linear-gradient(160deg,#6b5a3a,#1c1812);margin-bottom:14px;overflow:hidden}
+.widget .pic img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.widget p{font-size:.95rem;line-height:1.6;margin-bottom:12px}
+.widget li{border-bottom:1px solid #686972;padding:10px 0;font-size:.95rem}
+.widget li:last-child{border:0}
+.search-form{display:flex}
+.search-field{border-radius:3px 0 0 3px}
+.search-submit{background:#1abc9c;color:#fff;border:0;border-radius:0 3px 3px 0;padding:0 16px;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+
+/* footer */
+.footer{background:#27282c;padding:60px 0 30px}
+.footer .column{width:48%}
+.footer .column-2{float:right}
+.footer .widget{background:none;padding:0;margin:0 0 30px}
+.footer .widget-title{color:#fff}
+.footer li{border-bottom:1px solid #333}
+.footer li a{color:rgb(255 255 255/.6)}.footer li a:hover{color:#1abc9c}
+.credits{background:#1f2024;padding:22px 0;color:rgb(255 255 255/.5);font:400 .8rem Raleway,sans-serif}
+.credits a{color:rgb(255 255 255/.7)}
+.credits .section-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.social{display:flex;gap:18px}
+.social a{display:block;line-height:0;color:rgb(255 255 255/.7)}
+.social a:hover{color:#1abc9c}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img,.lb div{max-width:100%;max-height:88vh}
+.lb div{width:min(520px,90vw);aspect-ratio:4/5}
+
+@media(max-width:900px){
+ .content,.sidebar,.footer .column{float:none;width:100%}
+ .header{padding:112px 0}
+ .nav-toggle{display:block}
+ .nav-logo{top:0;transform:none;height:58px;display:flex;align-items:center}
+ .nav-logo video{height:36px}
+ .blog-menu{display:none;flex-direction:column}
+ .blog-menu.open{display:flex}
+ .blog-menu>li+li::before{display:none}
+ .blog-menu a{padding:16px 0;border-top:1px solid #2c2c2c}
+ .post{padding:8%}.featured{margin:0 -8.7% 24px;height:240px}.slider{margin:0 -8.7% 24px}.slider .track{height:240px}
+ .thumbs{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ===== THEME: pine green + marigold + paper =====
+   ink #1f2b28 | pine #2a3a35 | panel #33453f | paper #f2ede2 | marigold #e0a63a */
+:root{--ink:#1f2b28;--pine:#2a3a35;--panel:#33453f;--paper:#f2ede2;--text:#e9e3d4;--soft:rgba(233,227,212,.82);--mute:#a9b4ad;--gold:#e0a63a;--gold-soft:#efc46f;--line:rgba(233,227,212,.16)}
+body{background:var(--pine);color:var(--text);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+p{color:var(--soft)}
+a{color:var(--gold)}a:hover{color:var(--gold-soft)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.post,.widget{background:var(--panel);box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.post-title,.post-title a{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:2.2rem;letter-spacing:.05em;color:var(--paper)}
+.post-title a:hover{color:var(--gold)}
+.post-content h3,form.contact label,.widget-title{color:var(--paper)}
+.post-meta{color:var(--mute)}
+.blog-title a{font-family:"Young Serif",Georgia,serif;font-weight:400;text-transform:none;letter-spacing:.01em;font-size:clamp(2.2rem,6vw,4rem);color:var(--paper)}
+.blog-title a:hover{color:var(--gold)}
+.navigation{background:var(--ink)}
+.nav-title{position:absolute;top:0;left:50px;right:170px;height:58px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;font:400 1.05rem/1 "Young Serif",Georgia,serif;letter-spacing:.14em;color:var(--paper)}
+.nav-title:hover{color:var(--gold)}
+.header-cover .header::before{content:"";position:absolute;inset:clamp(14px,2.5vw,26px);background:linear-gradient(var(--gold),var(--gold)) 0 0/clamp(22px,4vw,38px) 2px,linear-gradient(var(--gold),var(--gold)) 0 0/2px clamp(22px,4vw,38px),linear-gradient(var(--gold),var(--gold)) 100% 0/clamp(22px,4vw,38px) 2px,linear-gradient(var(--gold),var(--gold)) 100% 0/2px clamp(22px,4vw,38px),linear-gradient(var(--gold),var(--gold)) 0 100%/clamp(22px,4vw,38px) 2px,linear-gradient(var(--gold),var(--gold)) 0 100%/2px clamp(22px,4vw,38px),linear-gradient(var(--gold),var(--gold)) 100% 100%/clamp(22px,4vw,38px) 2px,linear-gradient(var(--gold),var(--gold)) 100% 100%/2px clamp(22px,4vw,38px);background-repeat:no-repeat;opacity:.9;pointer-events:none}
+.header-cover .header::after{content:"REC";position:absolute;top:calc(clamp(14px,2.5vw,26px) + 14px);left:calc(clamp(14px,2.5vw,26px) + 16px);padding-left:20px;font:700 .75rem/12px Figtree,sans-serif;letter-spacing:.2em;color:#fff;background:radial-gradient(circle,#ff2d2d 0 5px,rgba(255,45,45,.35) 6px,transparent 8px) no-repeat 0 50%/14px 14px;animation:recblink 1.4s steps(1) infinite;pointer-events:none}
+@keyframes recblink{0%,55%{opacity:1}56%,100%{opacity:.15}}
+@media(prefers-reduced-motion:reduce){.header-cover .header::after{animation:none}}
+@media(max-width:520px){.nav-title{font-size:.78rem;letter-spacing:.08em;left:44px;right:120px}}
+.blog-menu a{font-family:Figtree,sans-serif;color:var(--text);border-top-color:var(--line)}
+.blog-menu li:hover>a,.blog-menu li.current>a{background:transparent;color:var(--gold)}
+.dots button{background:rgba(233,227,212,.35)}
+.dots button.on{background:var(--gold)}
+.more-link,form.contact button{background:var(--gold);color:var(--ink);font-weight:600}
+.more-link:hover,form.contact button:hover{background:var(--gold-soft);color:var(--ink)}
+input,textarea,select{background:rgba(255,255,255,.07);border:0;border-bottom:1px solid rgba(233,227,212,.45);color:var(--text);border-radius:2px 2px 0 0}
+input:focus,textarea:focus,select:focus{background:rgba(255,255,255,.12);box-shadow:0 2px 0 0 var(--gold)}
+address{background:rgba(255,255,255,.07)}
+.widget li{border-bottom-color:var(--line)}
+.footer{background:var(--ink)}
+.footer li{border-bottom-color:var(--line)}
+.footer li a{color:var(--soft)}
+.footer li a:hover,.social a:hover{color:var(--gold)}
+.credits{background:#171f1d;color:var(--mute)}
+.credits a{color:var(--text)}
+.credits a:hover{color:var(--gold)}
+/* white inner boxes: dark text, deeper gold for links */
+.post,.widget{background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.post p,.post-content,.widget p{color:#3a423f}
+.post-title,.post-title a,.post-content h3,form.contact label,.widget-title{color:#1f2b28}
+.post-title a:hover{color:#9a6b12}
+.post-meta{color:#6b746f}
+.post a:not(.more-link){color:#8a5f0e}
+.post a:not(.more-link):hover{color:#6e4a08}
+.dots button{background:rgba(31,43,40,.25)}
+.dots button.on{background:var(--gold)}
+.post input,.post textarea{background:#f3f0e8;border-bottom:1px solid rgba(31,43,40,.45);color:#1f2b28}
+.post input:focus,.post textarea:focus{background:#ebe7dc;box-shadow:0 2px 0 0 var(--gold)}
+.photographer .ph-text p{color:#3a423f}
+</style>
+</head>
+<body>
+
+<div class="header-cover">
+ <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="photos/hero-poster.jpg" aria-hidden="true"><source src="photos/hero.mp4" type="video/mp4"></video>
+ <div class="header" id="banner">
+  <div class="section-inner">
+  </div>
+ </div>
+</div>
+
+<div class="navigation" id="top">
+ <div class="section-inner group">
+  <button class="nav-toggle" id="toggle" aria-label="Menu"><div class="bar"></div><div class="bar"></div><div class="bar"></div></button>
+  <a class="nav-title" href="#top">MIHB PHOTOGRAPHY</a>
+  <a class="nav-logo" href="#top" aria-label="MIHB PHOTOGRAPHY"><video autoplay muted loop playsinline preload="auto"><source src="photos/logo.mp4" type="video/mp4"><source src="photos/logo.webm" type="video/webm"></video></a>
+  <ul class="blog-menu" id="menu">
+   <li class="current"><a href="#top">Home</a></li>
+   <li><a href="#about">About</a></li>
+   <li><a href="#portfolio">Portfolio</a></li>
+   <li><a href="#contact">Contact</a></li>
+  </ul>
+ </div>
+</div>
+
+<main class="wrapper section-inner group">
+
+ <div class="content left">
+
+  <article class="post" id="about">
+   <h2 class="post-title">INTRODUCTION</h2>
+   <div class="slider" id="aboutSlider"><div class="track" id="sliderTrack"></div><div class="dots" id="sliderDots"></div></div>
+   <div class="post-content">
+    <p>Hi, I&rsquo;m an independent photographer, and photography is my passion rather than my profession. I don&rsquo;t shoot full time, which means every session is something I do out of love for it, and I put real care into every frame.</p>
+    <p>I love capturing natural, honest moments: the smiles, the little details and the feelings people want to remember. If you&rsquo;d like to know more about me or my work, feel free to reach out anytime. I&rsquo;d love to hear from you.</p>
+    <a class="more-link" href="#contact">Get in touch</a>
+   </div>
+  </article>
+
+  <article class="post" id="portfolio">
+   <h2 class="post-title">Portfolio</h2>
+   <div class="post-content">
+    <p>A small selection of my recent work. Click any photo to see it larger.</p>
+    <div class="thumbs" id="thumbs"></div>
+    <p>More work is on the way. If you&rsquo;d like a shoot of your own, I&rsquo;d love to hear from you.</p>
+   </div>
+  </article>
+
+  <article class="post" id="contact">
+   <h2 class="post-title">Contact</h2>
+   <div class="post-content">
+    <p>Have a question or want to plan a shoot? Send me a message using the form below and I&rsquo;ll get back to you as soon as I can.</p>
+    <form class="contact" id="form">
+     <div><label>Name <i>*</i></label><input name="name" required></div>
+     <div><label>Email <i>*</i></label><input name="email" type="email" required></div>
+     <div><label>Message <i>*</i></label><textarea name="msg" required></textarea></div>
+     <button type="submit">Submit</button>
+    </form>
+   </div>
+  </article>
+
+  <article class="post photographer" id="photographer">
+   <h2 class="post-title">Photographer</h2>
+   <div class="ph-row">
+    <div class="pic" id="sideImg"></div>
+    <div class="ph-text">
+     <p>Hello, I&rsquo;m an independent photographer who loves capturing real, honest moments.</p>
+     <a href="#about">Read more</a>
+    </div>
+   </div>
+  </article>
+
+ </div>
+
+
+</main>
+
+<div class="footer">
+ <div class="section-inner group">
+  <div class="column column-1 left">
+   <div class="widget">
+    <h3 class="widget-title">Quick links</h3>
+    <ul>
+     <li><a href="#about">About</a></li>
+     <li><a href="#portfolio">Portfolio</a></li>
+     <li><a href="#contact">Contact</a></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="credits">
+ <div class="section-inner group">
+  <span class="left">&copy; <span id="yr"></span> <a href="#top">MIHB PHOTOGRAPHY</a> &middot; <a href="mailto:mihbphotography@gmail.com">mihbphotography@gmail.com</a></span>
+  <span class="social">
+   <!-- Replace the two URLs below with your own profile links -->
+   <a href="https://www.instagram.com/mihb_photography/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+   <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg></a>
+  </span>
+  <a class="right" href="#top">Back to top &uarr;</a>
+ </div>
+</div>
+
+<div class="lb" id="lb"></div>
+
+<script>
+/* Add your photos: put files in the "photos" folder, then list them here. */
+const PHOTOS = [
+ "photos/portfolio-1.jpg",
+ "photos/portfolio-2.jpg",
+ "photos/portfolio-3.jpg",
+ "photos/portfolio-5.jpg",
+ "photos/portfolio-6.jpg",
+ "photos/portfolio-7.jpg",
+ "photos/portfolio-8.jpg",
+ "photos/portfolio-9.jpg",
+ "photos/portfolio-10.jpg",
+ "photos/portfolio-11.jpg"
+];
+const BANNER = "";      // e.g. "photos/banner.jpg"
+const ABOUT_IMAGES = [
+ {src:"photos/feature-2.jpg",pos:"58%"},
+ {src:"photos/feature-1.jpg",pos:"41%"},
+ {src:"photos/feature-5.jpg",pos:"35%"},
+ {src:"photos/feature-6.jpg",pos:"68%"}
+];   // featured slider, e.g. ["photos/a.jpg","photos/b.jpg","photos/c.jpg"]
+const SIDE_IMG = "photos/photographer.jpg";    // photo in the sidebar
+
+const $=s=>document.querySelector(s);
+if(BANNER)$("#banner").style.backgroundImage=`url(${BANNER})`;
+/* featured slider: swipe / drag / click the dots */
+(function(){
+ const track=$("#sliderTrack"),dots=$("#sliderDots");
+ const slides=ABOUT_IMAGES.length?ABOUT_IMAGES.map(x=>typeof x==="string"?{src:x}:x):[{h:35,t:"Featured image 1"},{h:200,t:"Featured image 2"},{h:350,t:"Featured image 3"},{h:45,t:"Featured image 4"}];
+ slides.forEach((sl,i)=>{
+  const d=document.createElement("div");d.className="slide";d.style.setProperty("--h",sl.h||30);
+  d.innerHTML=sl.src?`<img src="${sl.src}" alt="" draggable="false" style="object-position:center ${sl.pos||"41%"}">`:`<span>${sl.t}</span>`;
+  track.appendChild(d);
+  const b=document.createElement("button");b.setAttribute("aria-label","Go to slide "+(i+1));
+  b.onclick=()=>track.scrollTo({left:i*track.clientWidth,behavior:"smooth"});dots.appendChild(b);
+ });
+ const btns=[...dots.children];
+ function mark(){const i=Math.round(track.scrollLeft/track.clientWidth);btns.forEach((b,k)=>b.classList.toggle("on",k===i))}
+ track.addEventListener("scroll",mark,{passive:true});addEventListener("resize",mark);mark();
+ /* mouse drag for desktop */
+ let down=false,sx=0,sl0=0;
+ track.addEventListener("mousedown",e=>{down=true;sx=e.pageX;sl0=track.scrollLeft;track.classList.add("drag")});
+ addEventListener("mouseup",()=>{if(!down)return;down=false;track.classList.remove("drag");
+  track.scrollTo({left:Math.round(track.scrollLeft/track.clientWidth)*track.clientWidth,behavior:"smooth"})});
+ addEventListener("mousemove",e=>{if(down){e.preventDefault();track.scrollLeft=sl0-(e.pageX-sx)}});
+})();
+if(SIDE_IMG)$("#sideImg").innerHTML=`<img src="${SIDE_IMG}" alt="">`;
+
+const th=$("#thumbs"),hues=[35,200,350,45,15,210,330,30,40];
+const P=PHOTOS.map(x=>typeof x==="string"?{src:x,tags:[]}:x);
+const n=P.length||9;
+for(let i=0;i<n;i++){
+ const d=document.createElement("div");d.style.setProperty("--h",hues[i%9]);
+ const src=P[i]&&P[i].src;
+ if(src)d.innerHTML=`<img src="${src}" alt="" loading="lazy">`;
+ d.onclick=()=>{$("#lb").innerHTML=src?`<img src="${src}" alt="">`:`<div style="background:linear-gradient(135deg,hsl(${hues[i%9]} 12% 38%),hsl(${hues[i%9]+25} 14% 18%))"></div>`;$("#lb").classList.add("open")};
+ d.addEventListener("mouseenter",()=>{if(!d.classList.contains("spin"))d.classList.add("spin")}); /* one spin each time you hover */
+ d.addEventListener("animationend",()=>d.classList.remove("spin"));
+ th.appendChild(d);
+}
+
+
+$("#lb").onclick=()=>$("#lb").classList.remove("open");
+addEventListener("keydown",e=>{if(e.key==="Escape")$("#lb").classList.remove("open")});
+
+$("#toggle").onclick=()=>$("#menu").classList.toggle("open");
+document.querySelectorAll("#menu a").forEach(a=>a.onclick=()=>$("#menu").classList.remove("open"));
+
+/* Contact form. Paste your free Web3Forms access key below to send messages straight to your inbox.
+   Get one at https://web3forms.com (enter mihbphotography@gmail.com; the key arrives by email). */
+const WEB3FORMS_KEY = "81272580-4a6a-4e45-98a5-524fc56b7501";
+$("#form").onsubmit=async e=>{
+ e.preventDefault();
+ const form=e.target,f=new FormData(form),btn=form.querySelector("button");
+ if(!WEB3FORMS_KEY){ /* no key yet: fall back to opening the visitor's email app */
+  let n0=form.querySelector(".form-note");
+  if(!n0){n0=document.createElement("p");n0.className="form-note";form.appendChild(n0)}
+  n0.style.color="#6b746f";n0.textContent="Opening your email app... If nothing opens, please email mihbphotography@gmail.com directly.";
+  location.href="mailto:mihbphotography@gmail.com?subject="+encodeURIComponent("Enquiry from "+f.get("name"))+"&body="+encodeURIComponent(f.get("msg")+"\n\n"+f.get("name")+" ("+f.get("email")+")");
+  return;
+ }
+ let note=form.querySelector(".form-note");
+ if(!note){note=document.createElement("p");note.className="form-note";form.appendChild(note)}
+ btn.disabled=true;btn.textContent="Sending...";note.textContent="";
+ try{
+  f.append("access_key",WEB3FORMS_KEY);
+  f.append("subject","Website enquiry from "+f.get("name"));
+  f.append("from_name","MIHB Photography website");
+  const r=await fetch("https://api.web3forms.com/submit",{method:"POST",body:f});
+  const j=await r.json();
+  if(j.success){form.reset();note.style.color="#2f7a3e";note.textContent="Thank you! Your message has been sent. I will reply soon.";}
+  else throw new Error(j.message||"failed");
+ }catch(err){
+  note.style.color="#b3382c";note.textContent="Sorry, something went wrong. Please email mihbphotography@gmail.com directly.";
+ }
+ btn.disabled=false;btn.textContent="Submit";
+};
+$("#yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
