@@ -209,6 +209,8 @@ address{background:rgba(255,255,255,.07)}
 .post input:focus,.post textarea:focus{background:#ebe7dc;box-shadow:0 2px 0 0 var(--gold)}
 .photographer .ph-text p{color:#3a423f}
 @media(max-width:520px){.post-title,.post-title a{font-size:clamp(1.5rem,7.4vw,1.9rem);letter-spacing:.02em;overflow-wrap:anywhere}}
+.nav-logo img{height:44px;width:auto;max-width:150px;object-fit:contain;display:block}
+@media(max-width:900px){.nav-logo img{height:38px}}
 </style>
 </head>
 <body>
@@ -225,7 +227,7 @@ address{background:rgba(255,255,255,.07)}
  <div class="section-inner group">
   <button class="nav-toggle" id="toggle" aria-label="Menu"><div class="bar"></div><div class="bar"></div><div class="bar"></div></button>
   <a class="nav-title" href="#top">MIHB PHOTOGRAPHY</a>
-  <a class="nav-logo" href="#top" aria-label="MIHB PHOTOGRAPHY"><video autoplay muted loop playsinline preload="auto" poster="photos/logo-poster.png"><source src="photos/logo.mp4" type="video/mp4"><source src="photos/logo.webm" type="video/webm"></video></a>
+  <a class="nav-logo" href="#top" aria-label="MIHB PHOTOGRAPHY"><img src="photos/logo.png" alt="MIHB Photography logo" width="530" height="229"></a>
   <ul class="blog-menu" id="menu">
    <li class="current"><a href="#top">Home</a></li>
    <li><a href="#about">About</a></li>
@@ -413,13 +415,6 @@ $("#form").onsubmit=async e=>{
  btn.disabled=false;btn.textContent="Submit";
 };
 $("#yr").textContent=new Date().getFullYear();
-</script>
-<script>
-/* phones often block video autoplay: force muted, retry play, and retry on first touch */
-(function(){var v=document.querySelector(".nav-logo video");if(!v)return;v.muted=true;v.defaultMuted=true;
-function go(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
-go();v.addEventListener("loadeddata",go);
-["touchstart","click","scroll"].forEach(function(e){addEventListener(e,go,{once:true,passive:true})})})();
 </script>
 </body>
 </html>
