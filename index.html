@@ -217,6 +217,13 @@ address{background:rgba(255,255,255,.07)}
 .credits .right{float:none;justify-self:end}
 .credits .social{grid-column:1/-1;grid-row:2;justify-self:center;justify-content:center}
 @media(max-width:700px){.credits .section-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}.credits .left,.credits .right{justify-self:auto}.credits .left{white-space:normal}}
+.footer .widget{box-shadow:none}
+.footer .widget-title{color:var(--gold);font-size:.8rem;letter-spacing:.22em;position:relative;padding-bottom:12px;margin-bottom:18px}
+.footer .widget-title::after{content:"";position:absolute;left:0;bottom:0;width:36px;height:2px;background:var(--gold)}
+.footer .widget ul{display:flex;flex-wrap:wrap;gap:10px}
+.footer .widget li{border:0;padding:0}
+.footer li a{display:inline-block;padding:9px 22px;border:1px solid var(--gold);border-radius:999px;color:var(--paper);font-size:.9rem;letter-spacing:.04em;transition:background .2s,color .2s}
+.footer li a:hover{background:var(--gold);color:var(--ink)}
 </style>
 </head>
 <body>
